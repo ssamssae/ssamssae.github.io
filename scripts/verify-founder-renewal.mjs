@@ -12,6 +12,10 @@ const bodyHtml = html.slice(html.indexOf("<body"), html.lastIndexOf("</body>")).
 const koreanTexts = bodyHtml.replace(/<[^>]+>/g, "\u0000").split("\u0000").map(norm).filter((text) => /[가-힣]/.test(text));
 const koreanAttrs = [...bodyHtml.matchAll(/\s(?:aria-label|alt|title|placeholder)="([^"]*)"/g)].map((match) => norm(match[1])).filter((text) => /[가-힣]/.test(text));
 const missingEnglish = [...new Set([...koreanTexts, ...koreanAttrs])].filter((text) => !Object.prototype.hasOwnProperty.call(dict, text));
+// T-261213-076: EN 에서 공용 머리말 메뉴가 한국어로 남았고(사전에 머리말 글이 없음), 값 몇 개에 「한줄일기 · One-Line Diary」처럼 한글이 섞여 있었다.
+const SHARED_HEADER = ["제품", "지금까지", "회사", "기록", "공지", "둘러보기", "언어 선택"];
+const missingHeader = SHARED_HEADER.filter((text) => !Object.prototype.hasOwnProperty.call(dict, text));
+const hangulValues = Object.entries(dict).filter(([key, value]) => !key.startsWith("__") && /[가-힣]/.test(String(value))).map(([key]) => key);
 
 const checks = [
   {
@@ -60,6 +64,14 @@ const checks = [
   {
     label: `every Korean string on the page has an English entry in i18n-en.js${missingEnglish.length ? ` (missing ${missingEnglish.length}: ${missingEnglish.slice(0, 3).join(" | ")})` : ""}`,
     ok: koreanTexts.length > 0 && missingEnglish.length === 0,
+  },
+  {
+    label: `shared header menu (mb-header shadow DOM) has English entries${missingHeader.length ? ` (missing: ${missingHeader.join(" | ")})` : ""}`,
+    ok: missingHeader.length === 0,
+  },
+  {
+    label: `English values contain no Hangul${hangulValues.length ? ` (${hangulValues.length}: ${hangulValues.slice(0, 3).join(" | ")})` : ""}`,
+    ok: hangulValues.length === 0,
   },
 ];
 
