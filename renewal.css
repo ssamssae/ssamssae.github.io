@@ -5,6 +5,8 @@
    칸 나눔 기준: 미디어 쿼리는 var() 를 못 읽어서, 담는 상자가 공용 긴 글 폭(--tone-prose-max)보다 좁으면 한 칸으로 쌓고 넓으면 나란히 놓는다
    (flex-basis 계산식 — 상자가 좁으면 큰 양수라 한 줄을 다 차지하고, 넓으면 음수라 0 으로 잘려 나란히 선다). */
 html{scroll-behavior:smooth}
+/* T-261213-076: PC 폭 = 회사 홈과 같은 --tone-page-max(1080px). 공용 원본 --page-max(1440px) 대신 이 사이트 안에서만 덮는다(대종님 12/13 「회사탭이랑 다르게」) — 공용 헤더·푸터의 --mb-max 도 이 값을 따른다. */
+html:root{--page-max:var(--tone-page-max)}
 .renewal{--stack-basis:calc((var(--tone-prose-max) - 100%) * 999)}
 .renewal a{text-decoration:none}
 .r-hero{max-width:var(--tone-prose-max)}
