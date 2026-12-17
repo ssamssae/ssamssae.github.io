@@ -16,6 +16,9 @@ const missingEnglish = [...new Set([...koreanTexts, ...koreanAttrs])].filter((te
 const SHARED_HEADER = ["제품", "지금까지", "회사", "기록", "공지", "둘러보기", "언어 선택"];
 const missingHeader = SHARED_HEADER.filter((text) => !Object.prototype.hasOwnProperty.call(dict, text));
 const hangulValues = Object.entries(dict).filter(([key, value]) => !key.startsWith("__") && /[가-힣]/.test(String(value))).map(([key]) => key);
+// T-261216-138: 공용 바닥글 저작권은 해를 뺀 글이다. 열쇠에 네 자리 해가 있으면 화면 글과 어긋나 EN에서 한국어로 남는다.
+const SHARED_COPYRIGHT = "© 마이너스베타스튜디오. All rights reserved.";
+const copyrightKeys = Object.keys(dict).filter((key) => key.includes("All rights reserved"));
 
 const checks = [
   {
@@ -72,6 +75,10 @@ const checks = [
   {
     label: `English values contain no Hangul${hangulValues.length ? ` (${hangulValues.length}: ${hangulValues.slice(0, 3).join(" | ")})` : ""}`,
     ok: hangulValues.length === 0,
+  },
+  {
+    label: `shared footer copyright key exists and has no four-digit year${copyrightKeys.length === 1 && copyrightKeys[0] === SHARED_COPYRIGHT && !/\d{4}/.test(copyrightKeys[0]) ? "" : ` (saw: ${copyrightKeys.join(" | ") || "none"})`}`,
+    ok: copyrightKeys.length === 1 && copyrightKeys[0] === SHARED_COPYRIGHT && !/\d{4}/.test(copyrightKeys[0]),
   },
 ];
 
