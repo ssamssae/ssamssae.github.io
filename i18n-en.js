@@ -59,7 +59,7 @@ window.MB_I18N_EN = {
   "통신판매업신고번호 제 2026-서울마포-1177 호": "Mail-order business report no. 2026-Seoul Mapo-1177",
   "서울특별시 마포구 만리재로10길 4 (공덕동)": "4, Mallijae-ro 10-gil, Mapo-gu, Seoul (Gongdeok-dong)",
   "정보통신업 / 응용 소프트웨어 개발 및 공급업": "Industry: Information and communications / Application software development and supply",
-  "© 2026 마이너스베타스튜디오. All rights reserved.": "© 2026 Minus Beta Studio. All rights reserved.",
+  "© 마이너스베타스튜디오. All rights reserved.": "© Minus Beta Studio. All rights reserved.",
   "필요한 것을": "I build what I need",
   "직접 만드는 사람,": "with my own hands —",
   "강대종입니다.": "I'm Daejong Kang.",
