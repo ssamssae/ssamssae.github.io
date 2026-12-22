@@ -218,5 +218,15 @@ window.MB_I18N_EN = {
   "사업자등록번호": "Business registration no.",
   "제 2026-서울마포-1177 호": "No. 2026-Seoul Mapo-1177",
   "저장": "Storage",
-  "권한": "Permissions"
+  "권한": "Permissions",
+  "웹 서비스와 공개 도구를 만들고": "I make web services and open tools",
+  "브릿지": "Bridge",
+  "폰의 텔레그램·슬랙에서 내 컴퓨터의 AI와 이야기해요.": "Talk to the AI on your computer from Telegram or Slack on your phone.",
+  "골라 받기 →": "Pick one →",
+  "입타": "Ipta",
+  "Mac·Windows용 한국어 음성 입력이에요. 받아쓰기는 내 컴퓨터에서 해요.": "Korean voice typing for Mac and Windows. Transcription runs on your computer.",
+  "알아보기 →": "Learn more →",
+  "브릿지 고르기 →": "Pick a bridge →",
+  "토정비결, 테란, 첫이름을 띄운 휴대폰 세 대": "Three phones showing Tojeong Bigyeol, Terran and Cheotireum",
+  "스토어에 하나씩 내던 작은 앱을 내리고, 자주 쓰는 계산기와 서류 도구를 한곳에 모았어요. 넣은 값은 쓰는 사람의 브라우저 안에서만 계산해요. 토스에서도 열려요. 아이폰·안드로이드 앱은 곧 나와요.": "I took down the small apps I had been shipping one by one and gathered the everyday calculators and document tools in one place. What you enter is calculated only in your own browser. It also opens in Toss, and the iPhone and Android apps are coming soon."
 };

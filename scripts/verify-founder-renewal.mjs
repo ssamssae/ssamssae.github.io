@@ -23,7 +23,7 @@ const copyrightKeys = Object.keys(dict).filter((key) => key.includes("All rights
 const checks = [
   {
     label: "founder hero introduces the maker and work direction",
-    ok: /id="page-title"/.test(html) && /강대종이에요/.test(html) && /class="f-poster"/.test(html),
+    ok: /id="page-title"/.test(html) && /강대종이에요/.test(html) && /class="f-phones"/.test(html),
   },
   {
     // T-260816-006 — 아니키 지시(2026-08-16)로 대표 사진·명함을 공개면에서 내렸다.
@@ -54,7 +54,7 @@ const checks = [
     label: "renewed founder page links company, products, and worklog",
     ok:
       /href="https:\/\/kangdaejong\.com\/"[^>]*>회사홈/.test(html) &&
-      /href="https:\/\/kangdaejong\.com\/products\/#open-tools"/.test(html) && /href="https:\/\/terran\.kangdaejong\.com\/\?src=founder"/.test(html) && !/apps\.apple\.com|play\.google\.com/.test(html) &&
+      /href="https:\/\/kangdaejong\.com\/bridge\/"/.test(html) && /href="https:\/\/kangdaejong\.com\/ipta\/"/.test(html) && /href="https:\/\/terran\.kangdaejong\.com\/\?src=founder"/.test(html) && !/apps\.apple\.com|play\.google\.com/.test(html) &&
       /href="https:\/\/kangdaejong\.com\/work\/worklog\/"[^>]*>작업일지/.test(html),
   },
   {
