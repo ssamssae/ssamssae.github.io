@@ -54,7 +54,7 @@ const checks = [
     label: "renewed founder page links company, products, and worklog",
     ok:
       /href="https:\/\/kangdaejong\.com\/"[^>]*>회사홈/.test(html) &&
-      /href="https:\/\/kangdaejong\.com\/bridge\/"/.test(html) && /href="https:\/\/kangdaejong\.com\/ipta\/"/.test(html) && /href="https:\/\/terran\.kangdaejong\.com\/\?src=founder"/.test(html) && !/apps\.apple\.com|play\.google\.com/.test(html) &&
+      /href="https:\/\/kangdaejong\.com\/bridge\/"/.test(html) && /href="https:\/\/kangdaejong\.com\/ipta\/"/.test(html) && /href="https:\/\/terran\.kangdaejong\.com\/\?src=founder"/.test(html) && /href="https:\/\/cheotireum\.kangdaejong\.com\/\?src=founder"/.test(html) && !/href="https:\/\/cheotireum\.kangdaejong\.com\/?"/.test(html) && !/apps\.apple\.com|play\.google\.com/.test(html) &&
       /href="https:\/\/kangdaejong\.com\/work\/worklog\/"[^>]*>작업일지/.test(html),
   },
   {
