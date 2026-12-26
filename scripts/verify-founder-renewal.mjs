@@ -13,7 +13,8 @@ const koreanTexts = bodyHtml.replace(/<[^>]+>/g, "\u0000").split("\u0000").map(n
 const koreanAttrs = [...bodyHtml.matchAll(/\s(?:aria-label|alt|title|placeholder)="([^"]*)"/g)].map((match) => norm(match[1])).filter((text) => /[가-힣]/.test(text));
 const missingEnglish = [...new Set([...koreanTexts, ...koreanAttrs])].filter((text) => !Object.prototype.hasOwnProperty.call(dict, text));
 // T-261213-076: EN 에서 공용 머리말 메뉴가 한국어로 남았고(사전에 머리말 글이 없음), 값 몇 개에 「한줄일기 · One-Line Diary」처럼 한글이 섞여 있었다.
-const SHARED_HEADER = ["제품", "지금까지", "회사", "기록", "공지", "둘러보기", "언어 선택"];
+// T-261226-111: 둘러보기 판과 꼬리말의 제품 이름도 본다. 회사 홈 메뉴에 이름이 늘면 여기에도 넣는다.
+const SHARED_HEADER = ["제품", "지금까지", "회사", "기록", "공지", "매출", "둘러보기", "언어 선택", "듬뿍", "브릿지", "입타", "토정비결", "첫이름", "잡탕 모음", "매출 공개", "기간과 판매처별로 확인한 매출", ...["GitHub", "Instagram", "Threads", "X", "YouTube", "LinkedIn", "Facebook", "네이버 블로그", "Substack"].map((name) => `${name} (새 탭)`)];
 const missingHeader = SHARED_HEADER.filter((text) => !Object.prototype.hasOwnProperty.call(dict, text));
 const hangulValues = Object.entries(dict).filter(([key, value]) => !key.startsWith("__") && /[가-힣]/.test(String(value))).map(([key]) => key);
 // T-261216-138: 공용 바닥글 저작권은 해를 뺀 글이다. 열쇠에 네 자리 해가 있으면 화면 글과 어긋나 EN에서 한국어로 남는다.
@@ -75,6 +76,18 @@ const checks = [
   {
     label: `English values contain no Hangul${hangulValues.length ? ` (${hangulValues.length}: ${hangulValues.slice(0, 3).join(" | ")})` : ""}`,
     ok: hangulValues.length === 0,
+  },
+  {
+    // T-261226-111: 앱 이름은 「듬뿍」(2026-12-23). 안드로이드 앱은 구글플레이에 나왔고 아이폰은 아직이다. 아이폰이 나오면 이 검사와 글을 같이 고친다.
+    label: "the app is called 듬뿍 (Deumppuk) and its store status is current",
+    ok:
+      !/테란/.test(html) && !/테란|\bTerran\b/.test(dictSource) &&
+      /<h3>듬뿍<\/h3>/.test(html) && dict["듬뿍"] === "Deumppuk" &&
+      /안드로이드 앱은 구글플레이에서 받을 수 있어요\. 아이폰 앱은 곧 나와요\./.test(html) && !/안드로이드 앱은 곧 나와요/.test(html),
+  },
+  {
+    label: "bridge copy names all three messengers",
+    ok: (html.match(/텔레그램·슬랙·디스코드에서/g) || []).length === 2 && !/텔레그램·슬랙에서/.test(html),
   },
   {
     label: `shared footer copyright key exists and has no four-digit year${copyrightKeys.length === 1 && copyrightKeys[0] === SHARED_COPYRIGHT && !/\d{4}/.test(copyrightKeys[0]) ? "" : ` (saw: ${copyrightKeys.join(" | ") || "none"})`}`,
